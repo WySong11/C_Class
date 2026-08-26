@@ -1,7 +1,7 @@
 ﻿using System;
 using static System.Console;
 
-public class Program
+public class LectureDelegate
 {
     // 대리자(Delegate) 선언
     public delegate int Calculate(int a, int b);
@@ -30,6 +30,54 @@ public class Program
         {
             return (int)(a * b);
         }
+    }
+
+    delegate void MyDelegate();
+
+    static void Hello()
+    {
+        Console.WriteLine("\nHello\n");
+    }
+
+    delegate void CalculateDelegate(int a, int b);
+
+    static void Add(int a, int b)
+    {
+        Console.WriteLine($"\n{a} + {b} = {a + b}");
+    }
+
+    static void Subtract(int a, int b)
+    {
+        Console.WriteLine($"\n{a} - {b} = {a - b}");
+    }
+
+    static void Multiply(int a, int b)
+    {
+        Console.WriteLine($"\n{a} * {b} = {a * b}");
+    }
+
+    static void Divide(int a, int b)
+    {
+        Console.WriteLine($"\n{a} / {b} = {a / b}");
+    }
+
+    static void Caluate(int a, int b, CalculateDelegate operation)
+    {
+        operation(a, b);
+    }
+
+    delegate int CalResultDelegate(int a, int b);
+
+    static int ResultAdd(int a, int b)
+    {
+        return a + b;
+    }
+
+    static double ResultPower(int a)
+    {
+        // Math.Pow : 제곱
+        // 2의 제곱을 구하는 함수
+        return Math.Pow(2, a);
     }
 
     // 프로그램 시작점(Entry Point)
@@ -151,6 +199,105 @@ public class Program
         eventHandler = null;
 
         eventHandler?.Invoke(null, EventArgs.Empty);
+
+        //////////////////////////////////////////////////////////////
+        ///
+
+        // Delegate 변수 생성
+        MyDelegate callback;
+
+        // callback Delegate 에 Hello 함수를 연결 또는 저장
+        callback = Hello;
+
+        // 호출
+        callback();
+
+        //////////////////////////////////////////////////
+        ///
+
+        CalculateDelegate calculate;
+
+        calculate = Add;
+        calculate(10, 20);
+
+        calculate = Subtract;
+        calculate(10, 20);
+
+
+        Caluate(10, 20, Add);
+        Caluate(10, 20, Subtract);
+
+        /////////////////////////////////////////////////////
+        ///
+
+        CalculateDelegate cal = Add;
+
+        cal += Subtract;
+        cal += Multiply;
+        cal += Divide;
+
+        cal(22, 11);
+
+        cal -= Add;
+        cal -= Subtract;
+
+        cal(33, 44);
+
+        /////////////////////////////////////////////////////
+        ///
+
+        CalResultDelegate calResult = ResultAdd;
+
+        result = calResult(22, 11);
+
+        Console.WriteLine($"\n result : {result}\n");
+
+        ///////////////////////////////////////////////////////
+        // Invoke
+        // 호출할 때 쓰는 명령어
+
+        callback.Invoke();
+
+        cal.Invoke(12, 34);
+
+        //////////////////////////////////////////////////////
+        // Action 반환값이 없는 Delegate
+        Action testAction = Hello;
+
+        // ? : nullable
+        // testAction 이 null 이 아닌지 확인하는 방법
+        testAction?.Invoke();
+
+        if (testAction != null)
+        {
+            testAction.Invoke();
+        }
+
+        Action<int, int> actCal = Add;
+
+        actCal?.Invoke(3, 4);
+
+        actCal += Subtract;
+
+        actCal?.Invoke(4, 5);
+
+        //////////////////////////////////////////////////////
+        // Func 반환값이 있는 Delegate
+        // 마지막 인자가 반환값
+
+        // int (입력값1) , int (입력값2) , int (결과값)
+        Func<int, int, int> funcCal = ResultAdd;
+
+        Console.WriteLine("{0} + {1} = {2}", 5, 6, funcCal?.Invoke(5, 6));
+
+        Func<int, double> funcPow = ResultPower;
+
+
+        for (int i = 0; i < 10; i++)
+        {
+            Console.WriteLine("2 ^ {0} = {1}", i, funcPow?.Invoke(i));
+        }
+
     }
 
     public static void OnEventOccurred(object sender, EventArgs e)
