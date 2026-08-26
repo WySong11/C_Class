@@ -26,7 +26,7 @@ public class MyButton
     }
 }
 
-public class Program
+public class LectureEvent
 {
     static void Main(string[] args)
     {
