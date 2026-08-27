@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 18
-VisualStudioVersion = 18.8.12023.21
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37614.0 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LectureVariable", "TestLecture\LectureVariable.csproj", "{97E8A1E9-585E-4E09-A5EB-E1525A481B24}"
 EndProject
@@ -62,6 +62,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LectureStruct", "LectureStruct\LectureStruct.csproj", "{4ADC57D6-2138-4E75-8DB6-61BA814C73EF}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Class2026", "Class2026\Class2026.csproj", "{38575484-077D-48C5-A18D-155BDABE2705}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HorseGameUseThread", "HorseGame\HorseGameUseThread.csproj", "{21521539-E8A4-48D5-BD70-F818682E38C7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HorseGameUseTimer", "HorseGameUseTimer\HorseGameUseTimer.csproj", "{3E76356C-1FB7-4D6C-853D-584CE2706896}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -189,6 +193,14 @@ Global
 		{38575484-077D-48C5-A18D-155BDABE2705}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{38575484-077D-48C5-A18D-155BDABE2705}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{38575484-077D-48C5-A18D-155BDABE2705}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21521539-E8A4-48D5-BD70-F818682E38C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21521539-E8A4-48D5-BD70-F818682E38C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21521539-E8A4-48D5-BD70-F818682E38C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21521539-E8A4-48D5-BD70-F818682E38C7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E76356C-1FB7-4D6C-853D-584CE2706896}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E76356C-1FB7-4D6C-853D-584CE2706896}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E76356C-1FB7-4D6C-853D-584CE2706896}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E76356C-1FB7-4D6C-853D-584CE2706896}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
