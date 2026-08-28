@@ -62,6 +62,8 @@ namespace HorseGameUseTimer
             HorseClass horse,
             int trackLength)
         {
+            horse.StartTime = DateTime.Now;
+
             // 현재 말이 사용할 Random 객체를 생성합니다.
             Random rand =
                 new Random(Guid.NewGuid().GetHashCode());
@@ -131,6 +133,8 @@ namespace HorseGameUseTimer
             // 결승선에 도착했는지 확인합니다.
             if (horse.Position >= trackLength)
             {
+                horse.EndTime = DateTime.Now;
+
                 // 결승선에 도착했다고 표시합니다.
                 horse.Finished = true;
 
@@ -143,7 +147,7 @@ namespace HorseGameUseTimer
                 // 결승선 통과 메시지를 출력합니다.
                 Console.WriteLine(
                     $"*** {horse.Name} 결승선 통과! " +
-                    $"현재 {horse.Rank}등 ***");
+                    $"현재 {horse.Rank}등 , Time : {horse.GetTime()}  ***" );
 
                 // 결승선에 도착했으므로
                 // 현재 말의 Timer를 정지합니다.
@@ -187,7 +191,10 @@ namespace HorseGameUseTimer
                 Console.WriteLine(
                     $"{horse.Rank}등: " +
                     $"{horse.Name} " +
-                    $"(거리 {horse.Position})");
+                    $"(거리 {horse.Position}) " +
+                    $"출발 시간 : {horse.StartTime.ToString()} " +
+                    $"도착 시간 : {horse.EndTime.ToString()} " +
+                    $"Time : {horse.GetTime()}");
             }
 
             Console.WriteLine();
@@ -213,6 +220,9 @@ namespace HorseGameUseTimer
         // 현재 말이 사용할 Timer입니다.
         public System.Timers.Timer Timer { get; set; }
 
+        public DateTime StartTime;
+        public DateTime EndTime;
+
         // 생성자입니다.
         public HorseClass(string name)
         {
@@ -231,6 +241,11 @@ namespace HorseGameUseTimer
             // Timer 객체를 생성합니다.
             Timer =
                 new System.Timers.Timer();
+        }
+
+        public TimeSpan GetTime()
+        {
+            return EndTime - StartTime;
         }
     }
 }
