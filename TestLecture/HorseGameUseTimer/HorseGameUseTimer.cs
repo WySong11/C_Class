@@ -147,7 +147,8 @@ namespace HorseGameUseTimer
                 // 결승선 통과 메시지를 출력합니다.
                 Console.WriteLine(
                     $"*** {horse.Name} 결승선 통과! " +
-                    $"현재 {horse.Rank}등 , Time : {horse.GetTime()}  ***" );
+                    $"{horse.Rank}등 | " +
+                    $"경기 시간 : {horse.GetRaceTime()} ***");
 
                 // 결승선에 도착했으므로
                 // 현재 말의 Timer를 정지합니다.
@@ -189,12 +190,11 @@ namespace HorseGameUseTimer
             foreach (HorseClass horse in result)
             {
                 Console.WriteLine(
-                    $"{horse.Rank}등: " +
-                    $"{horse.Name} " +
-                    $"(거리 {horse.Position}) " +
-                    $"출발 시간 : {horse.StartTime.ToString()} " +
-                    $"도착 시간 : {horse.EndTime.ToString()} " +
-                    $"Time : {horse.GetTime()}");
+                    $"{horse.Rank}등 : {horse.Name} | " +
+                    $"거리 : {horse.Position} | " +
+                    $"출발 : {horse.StartTime:HH:mm:ss.fff} | " +
+                    $"도착 : {horse.EndTime:HH:mm:ss.fff} | " +
+                    $"기록 : {horse.GetTime():mm\\:ss\\.fff}");
             }
 
             Console.WriteLine();
@@ -205,47 +205,51 @@ namespace HorseGameUseTimer
     // 말 한 마리의 정보를 저장하는 클래스입니다.
     class HorseClass
     {
-        // 말의 이름입니다.
         public string Name { get; set; }
-
-        // 현재 이동한 거리입니다.
         public int Position { get; set; }
-
-        // 결승선 도착 여부입니다.
         public bool Finished { get; set; }
-
-        // 최종 순위입니다.
         public int Rank { get; set; }
 
-        // 현재 말이 사용할 Timer입니다.
         public System.Timers.Timer Timer { get; set; }
 
         public DateTime StartTime;
         public DateTime EndTime;
 
-        // 생성자입니다.
         public HorseClass(string name)
         {
-            // 말의 이름을 저장합니다.
             Name = name;
-
-            // 처음 위치는 0입니다.
             Position = 0;
-
-            // 처음에는 결승선에 도착하지 않았습니다.
             Finished = false;
-
-            // 아직 순위가 결정되지 않았습니다.
             Rank = 0;
 
-            // Timer 객체를 생성합니다.
-            Timer =
-                new System.Timers.Timer();
+            Timer = new System.Timers.Timer();
         }
 
         public TimeSpan GetTime()
         {
             return EndTime - StartTime;
+        }
+
+        // 출발 시간 출력
+        public string GetStartTime()
+        {
+            return StartTime.ToString("HH:mm:ss.fff");
+        }
+
+        // 도착 시간 출력
+        public string GetEndTime()
+        {
+            return EndTime.ToString("HH:mm:ss.fff");
+        }
+
+        // 경기 시간 출력
+        public string GetRaceTime()
+        {
+            TimeSpan time = GetTime();
+
+            return $"{(int)time.TotalMinutes:00}:" +
+                   $"{time.Seconds:00}." +
+                   $"{time.Milliseconds:000}";
         }
     }
 }
