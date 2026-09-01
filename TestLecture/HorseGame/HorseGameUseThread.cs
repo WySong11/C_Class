@@ -138,6 +138,9 @@ namespace HorseGameUseThread
         // 1이면 1등, 2이면 2등입니다.
         public int Rank;
 
+        public DateTime StartTime;
+        public DateTime EndTime;
+
         // HorseClass 객체를 생성할 때 호출되는 생성자입니다.
         //
         // 예:
@@ -157,6 +160,32 @@ namespace HorseGameUseThread
 
             // 아직 순위가 결정되지 않았기 때문에 0입니다.
             Rank = 0;
+        }
+
+        public string GetStartTime()
+        {
+            return StartTime.ToString("HH:mm:ss.fff");
+        }
+
+        // 도착 시간 출력
+        public string GetEndTime()
+        {
+            return EndTime.ToString("HH:mm:ss.fff");
+        }
+
+        public TimeSpan GetTime()
+        {
+            return EndTime - StartTime;
+        }
+
+        // 경기 시간 출력
+        public string GetRaceTime()
+        {
+            TimeSpan time = GetTime();
+
+            return $"{(int)time.TotalMinutes:00}:" +
+                   $"{time.Seconds:00}." +
+                   $"{time.Milliseconds:000}";
         }
     }
 
@@ -339,7 +368,11 @@ namespace HorseGameUseThread
                 //
                 // 부분에 실제 값이 들어갑니다.
                 Console.WriteLine(
-                    $"{horse.Rank}등: {horse.Name} (거리 {horse.Position})");
+                    $"{horse.Rank}등 : {horse.Name} | " +
+                    $"거리 : {horse.Position} | " +
+                    $"출발 : {horse.StartTime:HH:mm:ss.fff} | " +
+                    $"도착 : {horse.EndTime:HH:mm:ss.fff} | " +
+                    $"기록 : {horse.GetTime():mm\\:ss\\.fff}");
             }
 
 
@@ -375,6 +408,8 @@ namespace HorseGameUseThread
             // 같은 랜덤 패턴이 발생하는 것을 줄이기 위해서입니다.
             Random rand = new Random(Guid.NewGuid().GetHashCode());
 
+            // 말이 달리기 시작한 시간을 기록합니다.
+            horse.StartTime = DateTime.Now;
 
             // 말이 아직 결승선을 통과하지 않았다면
             // 계속 반복합니다.
@@ -467,6 +502,8 @@ namespace HorseGameUseThread
                             // 이제 이 말은 경기를 끝냈습니다.
                             horse.Finished = true;
 
+                            horse.EndTime = DateTime.Now;
+
 
                             // 현재 nextRank 값을
                             // 이 말의 순위로 저장합니다.
@@ -492,7 +529,9 @@ namespace HorseGameUseThread
                             //
                             // *** 말3 결승선 통과! 현재 1등 ***
                             Console.WriteLine(
-                                $"*** {horse.Name} 결승선 통과! 현재 {horse.Rank}등 ***");
+                                $"*** {horse.Name} 결승선 통과! " +
+                                $"{horse.Rank}등 | " +
+                                $"경기 시간 : {horse.GetRaceTime()} ***");
                         }
                     }
 
