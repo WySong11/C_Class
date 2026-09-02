@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.9.12120.119 stable
+VisualStudioVersion = 18.9.12120.119
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LectureVariable", "TestLecture\LectureVariable.csproj", "{97E8A1E9-585E-4E09-A5EB-E1525A481B24}"
 EndProject
@@ -68,6 +68,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HorseGameUseTimer", "HorseGameUseTimer\HorseGameUseTimer.csproj", "{3E76356C-1FB7-4D6C-853D-584CE2706896}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestTask", "TestTask\TestTask.csproj", "{8D288DAE-DBB7-4A7E-9DC0-0543C756C484}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HorseGameUseTask", "HorseGameUseTask\HorseGameUseTask.csproj", "{15578F13-DE19-4E29-BD0F-27581280E9E9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -207,6 +209,10 @@ Global
 		{8D288DAE-DBB7-4A7E-9DC0-0543C756C484}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8D288DAE-DBB7-4A7E-9DC0-0543C756C484}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8D288DAE-DBB7-4A7E-9DC0-0543C756C484}.Release|Any CPU.Build.0 = Release|Any CPU
+		{15578F13-DE19-4E29-BD0F-27581280E9E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{15578F13-DE19-4E29-BD0F-27581280E9E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{15578F13-DE19-4E29-BD0F-27581280E9E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{15578F13-DE19-4E29-BD0F-27581280E9E9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
