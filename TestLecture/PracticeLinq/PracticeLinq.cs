@@ -8,7 +8,7 @@ namespace PracticeLinq
     public record Student(int Id, string Name, int Age, int Score, string ClassName);
     public record ClassInfo(string ClassName, string Teacher);
 
-    public class Program
+    public class PracticeLinq
     {
         static void Main(string[] args)
         {
