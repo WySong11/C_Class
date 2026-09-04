@@ -9,7 +9,7 @@ namespace TestFileIO
         {
             ///////////////////////////////////////////////////////////////
             // 파일 생성. 한 줄 쓰기.
-            File.WriteAllText("testfile1.txt", "Hello, World!");
+            File.WriteAllText("testfile1.txt", "TTT FILE");
 
             // using : 파일을 열고 자동으로 닫기
             using (StreamWriter writer1 = new StreamWriter("testfile2.txt"))
