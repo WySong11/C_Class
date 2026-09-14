@@ -31,6 +31,14 @@ namespace DiceGameUseTimer
             AttackPower = attackPower;
             AttackSpeed = attackSpeed;
         }
+
+        public int GetAttackPower()
+        {
+            double min = AttackPower * 0.7;
+            double max = AttackPower * 1.3;
+            Random random = new Random(Guid.NewGuid().GetHashCode());
+            return Math.Max(1, random.Next((int)min, (int)max + 1));
+        }
     }
 
     /// <summary>
@@ -101,6 +109,12 @@ namespace DiceGameUseTimer
             {
                 return skill != null;
             }
+        }
+
+        public int GetAttackPower()
+        {
+            if (Stats == null) return 1;
+            return Stats.GetAttackPower();
         }
 
 
@@ -300,14 +314,14 @@ namespace DiceGameUseTimer
         /// 실제 공격 데미지를 랜덤으로 계산 (공격력의 70%~130% 범위, 최소 1)
         /// </summary>
         /// <returns>계산된 공격 데미지</returns>
-        public int GetAttackPower()
+/*        public int GetAttackPower()
         {
             if (Stats == null) return 1;
             double min = Stats.AttackPower * 0.7;
             double max = Stats.AttackPower * 1.3;
             Random random = new Random(Guid.NewGuid().GetHashCode());
             return Math.Max(1, random.Next((int)min, (int)max + 1));
-        }
+        }*/
 
         /// <summary>
         /// 퍼센트 기반 힐 (예: 0.2 = 최대 체력의 20%)

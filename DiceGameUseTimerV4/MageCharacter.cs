@@ -19,7 +19,7 @@ public class MageCharacter : BaseCharacter
     public MageCharacter(CharacterConfig config, int id, string name, int level)
         : base(id, name, config.Stats.Health, config.Stats.AttackPower, config.Stats.AttackSpeed)
     {
-        classtype = ClassType.Warrior;
+        classtype = ClassType.Mage;
 
         // 여기에서 BaseSkill -> HealSkill 로 감싸서 실제 타입을 HealSkill 로 만든다
         if (config.Skill != null)
