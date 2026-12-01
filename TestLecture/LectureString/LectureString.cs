@@ -7,10 +7,19 @@ public class LectureString
         string name = "Alice";
         string tt = "is";
 
+        Console.WriteLine(name + " " + tt + " a student.");
+
+        Console.WriteLine($"{name} {tt} a student.");
+
         // 연결 연산자 사용
         name += tt;
 
+        Console.WriteLine(name);
+
         string message = name + tt;
+
+        Console.WriteLine(message);
+
 
         // 작은 따옴표는 문자 하나를 나타냄
         // char는 단일 문자 타입
@@ -27,6 +36,15 @@ public class LectureString
 
         Console.WriteLine();
 
+        string letters2 = "abc";
+
+        for(int i = 0; i < letters2.Length; i++)
+        {
+            Console.Write(letters2[i]);
+        }
+
+        Console.WriteLine();
+
         string text = "Hello";
 
         // Length 속성은 문자열의 길이를 반환
@@ -35,6 +53,10 @@ public class LectureString
         Console.WriteLine(text[0]);
         Console.WriteLine(text[1]);
         Console.WriteLine(text[4]);
+
+        //Console.WriteLine(text[5]);
+
+        Console.WriteLine(text[text.Length - 1]); // 마지막 문자 출력
 
         string c = "abc";
         for (int i = 0; i < c.Length; i++)

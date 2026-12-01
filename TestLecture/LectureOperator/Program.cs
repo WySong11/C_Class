@@ -28,7 +28,7 @@ public class Program
 
         // 실수형으로 변환하여 나눗셈 수행
         float divResult = (float)a / b;        
-        WriteLine($"{a} / {b} = {divResult}");
+        WriteLine($"{a} / {b} = {divResult}");        
 
         float e = 11.23f;
         float f = 2.4f;
@@ -99,8 +99,10 @@ public class Program
         {
             WriteLine(a);
             a++;
-        }        
+        }
         // WriteLine(a++);
+
+        a = 0;
 
         WriteLine(a++); // 후위 연산자: 현재 값을 출력한 후 1 증가
         WriteLine(a);

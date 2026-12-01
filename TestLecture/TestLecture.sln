@@ -73,6 +73,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HorseGameUseTask", "HorseGa
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HorseGameUseTaskTxt", "HorseGameUseTaskTxt\HorseGameUseTaskTxt.csproj", "{861B0572-AAB7-4EB5-BC9B-6BD916183A58}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LectureInput", "LectureInput\LectureInput.csproj", "{C84DB6A4-0CE0-4CEA-80D2-50D0A8830111}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -219,6 +221,10 @@ Global
 		{861B0572-AAB7-4EB5-BC9B-6BD916183A58}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{861B0572-AAB7-4EB5-BC9B-6BD916183A58}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{861B0572-AAB7-4EB5-BC9B-6BD916183A58}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C84DB6A4-0CE0-4CEA-80D2-50D0A8830111}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C84DB6A4-0CE0-4CEA-80D2-50D0A8830111}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C84DB6A4-0CE0-4CEA-80D2-50D0A8830111}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C84DB6A4-0CE0-4CEA-80D2-50D0A8830111}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

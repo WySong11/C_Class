@@ -26,9 +26,16 @@ public class Program
         // a > 0 양수 : WriteLine("a is positive.");
         // false 일 때만 else if ( a < 0 ) 
         // false 일 때만 else
-        if ( a > 0 ) WriteLine("a is positive.");
-        else if ( a < 0 ) WriteLine("a is negative.");
-        else WriteLine("a is zero.");
+        if (a > 0)
+        {
+            WriteLine("a is positive.");
+        }
+        else if (a < 0) WriteLine("a is negative.");
+        else
+        {
+            WriteLine("a is zero.");
+            WriteLine("a is zero.");
+        }
 
         if (a > 0)
         {
@@ -136,7 +143,40 @@ public class Program
 
         int day = 3;
 
-        switch(day)
+/*        if(day == 1)
+        {
+            WriteLine("Monday");
+        }
+        else if (day == 2)
+        {
+            WriteLine("Tuesday");
+        }
+        else if (day == 3)
+        {
+            WriteLine("Wednesday");
+        }
+        else if (day == 4)
+        {
+            WriteLine("Thursday");
+        }
+        else if (day == 5)
+        {
+            WriteLine("Friday");
+        }
+        else if (day == 6)
+        {
+            WriteLine("Saturday");
+        }
+        else if (day == 7)
+        {
+            WriteLine("Sunday");
+        }
+        else
+        {
+            WriteLine("Invalid day.");
+        }*/
+
+        switch (day)
         {
             case 1:
                 WriteLine("Monday");
